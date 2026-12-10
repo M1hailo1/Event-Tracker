@@ -1,0 +1,312 @@
+{
+  "batch": "demo-events-2026-12-10",
+  "disclaimer": "DEMONSTRATION ONLY - NOT A REAL EVENT. No real gathering or booking is taking place. Map points are illustrative city locations, not actual venues.",
+  "organizers": [
+    {
+      "id": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "name": "Demo Organizer - Creative Circle",
+      "email": "eventtracker-demo-1@example.test"
+    },
+    {
+      "id": "40828e03-7ec6-4b09-815a-492563695e29",
+      "name": "Demo Organizer - Active Weekends",
+      "email": "eventtracker-demo-2@example.test"
+    },
+    {
+      "id": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "name": "Demo Organizer - Learning Hub",
+      "email": "eventtracker-demo-3@example.test"
+    }
+  ],
+  "events": [
+    {
+      "id": "6dd0a92b-175a-4d80-87a0-9a86c6095a48",
+      "name": "[DEMO] Sunset acoustic session",
+      "date": "2026-12-12T10:00:00.000Z",
+      "endDate": "2026-12-12T11:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "a9dab414-894c-4802-9d86-9327b08b2755",
+      "name": "[DEMO] Sketchbook afternoon",
+      "date": "2026-12-15T12:00:00.000Z",
+      "endDate": "2026-12-15T14:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "a3bbc531-5448-4a76-84c0-328c01051a53",
+      "name": "[DEMO] Movie discussion night",
+      "date": "2026-12-17T14:00:00.000Z",
+      "endDate": "2026-12-17T17:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "099f02a7-ad5c-4a68-8a5e-7e10d2bb15bb",
+      "name": "[DEMO] Board game social",
+      "date": "2026-12-20T16:00:00.000Z",
+      "endDate": "2026-12-20T17:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "466c10cb-94f7-4bb4-a2f0-8bea3c7a8eaf",
+      "name": "[DEMO] Evening dance meetup",
+      "date": "2026-12-22T10:00:00.000Z",
+      "endDate": "2026-12-22T12:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "dbfe5558-7ab3-4633-9457-aa7b59e50248",
+      "name": "[DEMO] Friendly football afternoon",
+      "date": "2026-12-25T12:00:00.000Z",
+      "endDate": "2026-12-25T15:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    },
+    {
+      "id": "d9b21ddb-c746-4294-8bcd-7d1d92d233f9",
+      "name": "[DEMO] Morning stretch session",
+      "date": "2026-12-27T14:00:00.000Z",
+      "endDate": "2026-12-27T15:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "7828abef-7100-4395-b366-a4400820301b",
+      "name": "[DEMO] Weekend nature walk",
+      "date": "2026-12-30T16:00:00.000Z",
+      "endDate": "2026-12-30T18:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "da42f47c-dd5e-453d-8f72-0829c39bc35f",
+      "name": "[DEMO] Study circle",
+      "date": "2027-01-01T10:00:00.000Z",
+      "endDate": "2027-01-01T13:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "b4189f28-4737-414d-a240-f22afdfe90c0",
+      "name": "[DEMO] Pottery beginners club",
+      "date": "2027-01-04T12:00:00.000Z",
+      "endDate": "2027-01-04T13:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "9c2c65f9-1afa-48e2-8bf8-2c2f84f9e4ba",
+      "name": "[DEMO] Creative coding meetup",
+      "date": "2027-01-06T14:00:00.000Z",
+      "endDate": "2027-01-06T16:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "fd764465-573e-4ed3-9c99-741de6d46002",
+      "name": "[DEMO] Coffee and ideas",
+      "date": "2027-01-09T16:00:00.000Z",
+      "endDate": "2027-01-09T19:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    },
+    {
+      "id": "f2fe53ec-0c9f-4e75-9fc9-4cc371f463c0",
+      "name": "[DEMO] New friends picnic",
+      "date": "2027-01-11T10:00:00.000Z",
+      "endDate": "2027-01-11T11:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "c278b5fa-6c7f-495a-8caa-881ad89abe23",
+      "name": "[DEMO] Kitchen inspiration club",
+      "date": "2027-01-14T12:00:00.000Z",
+      "endDate": "2027-01-14T14:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "3149b77f-bcd1-4269-8898-6c366fca41cc",
+      "name": "[DEMO] Community kindness day",
+      "date": "2027-01-16T14:00:00.000Z",
+      "endDate": "2027-01-16T17:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "c3f8d07b-940d-4f94-a46d-4bcf659674ed",
+      "name": "[DEMO] Birthday planning inspiration",
+      "date": "2027-01-19T16:00:00.000Z",
+      "endDate": "2027-01-19T17:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "497588ef-b482-4596-8000-43f9b0c2d8b7",
+      "name": "[DEMO] Family craft afternoon",
+      "date": "2027-01-21T10:00:00.000Z",
+      "endDate": "2027-01-21T12:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "8923b8db-0688-4292-90a0-e772e09763ed",
+      "name": "[DEMO] Open hobby exchange",
+      "date": "2027-01-24T12:00:00.000Z",
+      "endDate": "2027-01-24T15:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    },
+    {
+      "id": "6c90cd32-7caa-47ae-8c59-b75de8af8085",
+      "name": "[DEMO] Live music discovery",
+      "date": "2027-01-26T14:00:00.000Z",
+      "endDate": "2027-01-26T15:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "551e2d42-6f66-48f8-a5f9-6800d233f6d9",
+      "name": "[DEMO] Museum-inspired art chat",
+      "date": "2027-01-29T16:00:00.000Z",
+      "endDate": "2027-01-29T18:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "d51b3353-5f38-4c4d-bf54-d5574e517e80",
+      "name": "[DEMO] Cinema trivia evening",
+      "date": "2027-01-31T10:00:00.000Z",
+      "endDate": "2027-01-31T13:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "0f2d727f-7fde-40f2-a234-e6f501c60550",
+      "name": "[DEMO] Cooperative games club",
+      "date": "2027-02-03T12:00:00.000Z",
+      "endDate": "2027-02-03T13:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "6f9bc6e9-7342-483d-a475-6b2b31a6b89e",
+      "name": "[DEMO] City lights social",
+      "date": "2027-02-05T14:00:00.000Z",
+      "endDate": "2027-02-05T16:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "781d05ce-d6e0-4e71-baeb-d04de9f62612",
+      "name": "[DEMO] Weekend running circle",
+      "date": "2027-02-08T16:00:00.000Z",
+      "endDate": "2027-02-08T19:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    },
+    {
+      "id": "f1924122-15fb-40da-8bd8-ce4d4e900d94",
+      "name": "[DEMO] Mindful pause meetup",
+      "date": "2027-02-10T10:00:00.000Z",
+      "endDate": "2027-02-10T11:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "2fc07cb0-fd83-4dfa-bbf4-c17b86aa4c9d",
+      "name": "[DEMO] Camping stories and tips",
+      "date": "2027-02-13T12:00:00.000Z",
+      "endDate": "2027-02-13T14:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "876511f8-92d9-47dd-bbe9-61f9c27d59f6",
+      "name": "[DEMO] Everyday science club",
+      "date": "2027-02-15T14:00:00.000Z",
+      "endDate": "2027-02-15T17:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "b3008ef9-d3c3-4412-8da5-fae8e74c3a01",
+      "name": "[DEMO] Handmade gifts workshop",
+      "date": "2027-02-18T16:00:00.000Z",
+      "endDate": "2027-02-18T17:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "8cc0a196-948b-43ab-a3f9-6c6cd4eebd5a",
+      "name": "[DEMO] Small projects showcase",
+      "date": "2027-02-20T10:00:00.000Z",
+      "endDate": "2027-02-20T12:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "4aee23bc-1013-47bc-bc0d-20d8458d763b",
+      "name": "[DEMO] Networking breakfast concept",
+      "date": "2027-02-23T12:00:00.000Z",
+      "endDate": "2027-02-23T15:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    },
+    {
+      "id": "90e03521-b05c-4b39-8927-830f611ccbba",
+      "name": "[DEMO] Coffee conversation circle",
+      "date": "2027-02-25T14:00:00.000Z",
+      "endDate": "2027-02-25T15:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Belgrade"
+    },
+    {
+      "id": "575076bd-bbb8-4e9f-a69f-731c8ccb06a1",
+      "name": "[DEMO] Local flavours discussion",
+      "date": "2027-02-28T16:00:00.000Z",
+      "endDate": "2027-02-28T18:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Novi Sad"
+    },
+    {
+      "id": "4967ab7e-f254-486c-a679-388489a4556d",
+      "name": "[DEMO] Green neighbourhood ideas",
+      "date": "2027-03-02T10:00:00.000Z",
+      "endDate": "2027-03-02T13:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Nis"
+    },
+    {
+      "id": "7a90e116-fb01-4419-b07b-992184585dcb",
+      "name": "[DEMO] Celebration ideas exchange",
+      "date": "2027-03-05T12:00:00.000Z",
+      "endDate": "2027-03-05T13:00:00.000Z",
+      "createdByUserId": "342862fb-f473-4ee0-b3ed-e806c4c835aa",
+      "location": "Demo venue (fictional), Kragujevac"
+    },
+    {
+      "id": "ae317cdd-4838-4c65-93f0-6cda63c00978",
+      "name": "[DEMO] Family outdoor games",
+      "date": "2027-03-07T14:00:00.000Z",
+      "endDate": "2027-03-07T16:00:00.000Z",
+      "createdByUserId": "40828e03-7ec6-4b09-815a-492563695e29",
+      "location": "Demo venue (fictional), Sombor"
+    },
+    {
+      "id": "a36becf9-eeda-4ec0-a102-713c06d8566d",
+      "name": "[DEMO] Bring your curiosity",
+      "date": "2027-03-10T16:00:00.000Z",
+      "endDate": "2027-03-10T19:00:00.000Z",
+      "createdByUserId": "a1dabc53-18be-454f-a6c8-4d20bedfc269",
+      "location": "Demo venue (fictional), Cacak"
+    }
+  ],
+  "note": "Only normal organizer registrations were created; no fabricated attendees, ratings, comments, follows or notifications."
+}

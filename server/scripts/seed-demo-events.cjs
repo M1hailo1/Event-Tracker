@@ -5,24 +5,26 @@ const crypto = require('node:crypto');
 const dotenv = require('dotenv');
 const { PrismaClient } = require('@prisma/client');
 const templates = require('./demo-events.json');
-const batch = 'demo-events-2026-11-03';
+const organizerBatch = 'demo-events-2026-11-03';
+const batch = 'demo-events-2026-12-10';
+const daysBetweenEvents = 2.5;
 const disclaimer = 'DEMONSTRATION ONLY - NOT A REAL EVENT. No real gathering or booking is taking place. Map points are illustrative city locations, not actual venues.';
 const cities = [
   ['Belgrade', 44.8, 20.46], ['Novi Sad', 45.25, 19.84], ['Nis', 43.32, 21.90],
   ['Kragujevac', 44.02, 20.92], ['Sombor', 45.78, 19.11], ['Cacak', 43.89, 20.35],
 ];
-function idFor(key) {
-  const bytes = crypto.createHash('sha256').update(`${batch}:${key}`).digest().subarray(0, 16);
+function idFor(key, idBatch = batch) {
+  const bytes = crypto.createHash('sha256').update(`${idBatch}:${key}`).digest().subarray(0, 16);
   bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
   const hex = bytes.toString('hex');
   return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
 }
 const organizers = ['Creative Circle', 'Active Weekends', 'Learning Hub'].map((name, i) => ({
-  id: idFor(`organizer-${i}`), name: `Demo Organizer - ${name}`, email: `eventtracker-demo-${i + 1}@example.test`,
+  id: idFor(`organizer-${i}`, organizerBatch), name: `Demo Organizer - ${name}`, email: `eventtracker-demo-${i + 1}@example.test`,
 }));
 const start = new Date(); start.setUTCDate(start.getUTCDate() + 2); start.setUTCHours(12, 0, 0, 0);
 const plan = templates.map((template, index) => {
-  const date = new Date(start.getTime() + Math.floor(index * 1.5) * 86400000);
+  const date = new Date(start.getTime() + Math.round(index * daysBetweenEvents) * 86400000);
   date.setUTCHours(10 + (index % 4) * 2);
   const city = cities[index % cities.length];
   return {
