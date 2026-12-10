@@ -22,19 +22,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.3"
-  },
-  "overrides": {
-    "eslint": {
-      "minimatch": "11.0.1"
-    },
-    "@eslint/config-array": {
-      "minimatch": "11.0.1"
-    },
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.1"
-    }
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
