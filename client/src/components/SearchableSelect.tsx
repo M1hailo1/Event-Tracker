@@ -82,19 +82,19 @@ export default function SearchableSelect({ label, options, value, onChange, plac
   }, [active, query, expanded, id]);
 
   return <div className="min-w-0">
-    {!hideLabel && <span className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">{label}</span>}
+    {!hideLabel && <span className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">{label}</span>}
     <button ref={trigger} type="button" disabled={disabled} aria-label={`${label}: ${selected?.label ?? placeholder}`}
       aria-haspopup="listbox" aria-expanded={expanded} aria-controls={expanded ? `${id}-list` : undefined}
       onClick={() => expanded ? close() : show()}
       onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); show(); } }}
-      className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-left text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50">
+      className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-gray-400 bg-white px-3 py-2 text-left text-sm text-gray-900 dark:border-gray-500 dark:bg-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50">
       <span className="min-w-0 flex-1 truncate">{selected?.label ?? placeholder}</span>
-      <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-gray-400" />
+      <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-gray-500 dark:text-gray-300" />
     </button>
     {expanded && createPortal(<div ref={panel} style={{ left: position.left, top: position.top, width: position.width, maxHeight: position.height, transform: position.above ? "translateY(-100%)" : undefined }}
-      className="fixed z-[100] flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-gray-900 shadow-xl dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100">
+      className="fixed z-[100] flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-gray-900 shadow-xl dark:border-gray-500 dark:bg-gray-800 dark:text-gray-100">
       <div className="flex shrink-0 items-center gap-2 border-b border-gray-100 px-3 py-2.5 dark:border-gray-700">
-        <Search size={16} aria-hidden="true" className="shrink-0 text-gray-400" />
+        <Search size={16} aria-hidden="true" className="shrink-0 text-gray-500 dark:text-gray-300" />
         <input ref={search} type="text" role="combobox" aria-label={`Search ${label.toLowerCase()}`} autoComplete="off"
           aria-expanded="true" aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={filtered[active] ? `${id}-option-${active}` : undefined}
@@ -112,11 +112,11 @@ export default function SearchableSelect({ label, options, value, onChange, plac
       <ul id={`${id}-list`} role="listbox" aria-label={label} style={{ maxHeight: position.height - 48 }} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5">
         {filtered.map((option, index) => <li key={option.value} id={`${id}-option-${index}`} role="option" aria-selected={option.value === value}
           onPointerMove={() => setActive(index)} onMouseDown={event => event.preventDefault()} onClick={() => choose(option)}
-          className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${active === index ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200" : "text-gray-700 dark:text-gray-200"}`}>
-          <span>{option.label}</span>{option.value === value && <Check size={16} aria-hidden="true" className="shrink-0 text-indigo-500" />}
+          className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${active === index ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200" : "text-gray-700 dark:text-gray-200"}`}>
+          <span>{option.label}</span>{option.value === value && <Check size={16} aria-hidden="true" className="shrink-0 text-brand-500" />}
         </li>)}
       </ul>
-      {filtered.length === 0 && <p role="status" className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">No matching categories.</p>}
+      {filtered.length === 0 && <p role="status" className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">No matching categories.</p>}
     </div>, document.body)}
   </div>;
 }

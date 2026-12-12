@@ -10,7 +10,7 @@ export default function CreateEventPage() {
 
   if (!user) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">
+      <p className="text-gray-600 dark:text-gray-300">
         You must be logged in to create events.
       </p>
     );
@@ -23,9 +23,10 @@ export default function CreateEventPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-        Create event
-      </h1>
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Create event</h1>
+        <p className="mt-1 text-gray-600 dark:text-gray-300">Five short steps. The preview updates as you type.</p>
+      </div>
       <EventForm
         onSubmit={handleCreate}
         onCancel={() => navigate("/")}

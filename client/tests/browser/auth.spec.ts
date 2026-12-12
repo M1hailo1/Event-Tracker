@@ -81,7 +81,7 @@ test("a genuine profile 401 clears the stored session and private UI", async ({ 
   api.handlers["/users/me"] = route => route.fulfill({ status: 401, json: { error: "Invalid or expired token" } });
   await page.goto("/dashboard");
   await expect(page.getByText("Your session has ended. Please sign in again.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(0);
   expect(await page.evaluate(() => [localStorage.getItem("token"), localStorage.getItem("user")])).toEqual([null, null]);
 });
 
@@ -90,8 +90,8 @@ for (const failure of ["network", "503"] as const) {
     const stored = await signedIn(page);
     api.handlers["/users/me"] = route => failure === "network" ? route.abort("internetdisconnected") : route.fulfill({ status: 503, json: { error: "Temporarily unavailable" } });
     await page.goto("/dashboard");
-    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(1);
+    await expect(page.getByRole("heading", { name: /^Welcome back/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(1);
     expect(await page.evaluate(() => localStorage.getItem("token"))).toBe(stored);
     await expect(page.getByText(/Your session has ended/)).toHaveCount(0);
   });
@@ -102,17 +102,17 @@ test("idle token expiry clears the session without requiring another API request
   await page.clock.install({ time: now });
   await signedIn(page, token(now.getTime() + 3000));
   await page.goto("/dashboard");
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Welcome back/ })).toBeVisible();
   await page.clock.fastForward(3100);
   await expect(page.getByText("Your session has ended. Please sign in again.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(0);
 });
 
 test("an already expired cached token is not restored on page load", async ({ page }) => {
   await signedIn(page, token(Date.now() - 60000));
   await page.goto("/saved");
   await expect(page.getByText("to save events and view your list.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("token"))).toBeNull();
 });
 
@@ -144,7 +144,7 @@ test("a delayed 401 from an old token cannot clear a newer login", async ({ page
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
     expect(old).not.toBe(api.nextToken);
     expect(await page.evaluate(() => localStorage.getItem("token"))).toBe(api.nextToken);
-    await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(1);
     await expect(page.getByText(/Your session has ended/)).toHaveCount(0);
   } finally { response.resolve(); }
 });
@@ -172,11 +172,11 @@ test("a protected action 401 ends the session outside the profile refresh flow",
 test("signing out in another tab clears the current private UI", async ({ page }) => {
   await signedIn(page);
   await page.goto("/dashboard");
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Welcome back/ })).toBeVisible();
   await page.evaluate(() => {
     localStorage.removeItem("token"); localStorage.removeItem("user");
     window.dispatchEvent(new StorageEvent("storage", { key: "token", newValue: null, storageArea: localStorage }));
   });
-  await expect(page.getByRole("button", { name: "Sign out", includeHidden: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "My profile", includeHidden: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /^Welcome back/ })).toHaveCount(0);
 });

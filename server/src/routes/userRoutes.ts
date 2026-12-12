@@ -5,7 +5,7 @@ import {
   getMyStats,
   getUserById,
 } from "../controllers/userController";
-import { getMyDashboard } from "../controllers/dashboardController";
+import { getMyDashboard, getMyLanding } from "../controllers/dashboardController";
 import { requireAuth } from "../middleware/authMiddleware";
 
 const router = Router();
@@ -15,6 +15,7 @@ router.get("/me/interests", requireAuth, getMyInterests);
 router.put("/me/interests", requireAuth, updateMyInterests);
 router.get("/me/stats", requireAuth, getMyStats);
 router.get("/me/dashboard", requireAuth, getMyDashboard);
+router.get("/me/landing", requireAuth, getMyLanding);
 router.get("/:id", getUserById);
 
 export default router;

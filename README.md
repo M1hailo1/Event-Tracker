@@ -49,41 +49,62 @@ Event creation, edits and permanent deletion write their recipient notifications
 - **Participate:** join/leave before the start, view attendees and rate registered events after they end.
 - **Save:** private account-based bookmarks, upcoming/history views and a six-event dashboard preview.
 - **Personalize:** private category interests on your profile, with recommendations scored from interests, saves and past registrations; no AI service required.
-- **Dashboard:** separate Recommendations, Explore, Saved, Attending, Your events and Following tabs. Recommendations and Explore show up to three events each; other previews show up to six with View all when needed.
-- **Connect:** follows, organizer profiles, comments/replies and in-app notifications.
+- **Dashboard:** a personal overview with attending, saved, organized and following counts, plus Recommendations, Explore, Saved, Attending, Your events and Following tabs. Recommendations and Explore show up to three events each; other previews show up to six with View all when needed. Members with upcoming plans start on the dashboard after signing in; new members start on the event list.
+- **Connect:** follows, organizer profiles, attendee avatars, comments/replies and in-app notifications.
 - **Moderate:** reports, timed bans, staff event tools and admin-only moderator assignments. Admins can inspect a private audit history of both admin and moderator actions.
 - **Control access:** public, followers-only and invite-only events with server-enforced permissions.
 - **Share:** public Open Graph previews with generic fallbacks for private or unavailable events.
 - **Search metadata:** route titles/descriptions, canonical URLs, indexing rules and a public-event sitemap that excludes fictional demo events.
+- **Interface:** orange-accented light and dark themes checked against WCAG AA text contrast, wide responsive layouts with sidebars on large screens, and an installable PWA with an offline fallback page.
 
 ## Try the demo
 
 1. Browse the public **[DEMO]** events, filter by category and switch between list, map and calendar views.
-2. Open an event to see its categories, availability, organizer and discussion.
+2. Open an event to see its categories, availability, organizer and discussion. Date, place, capacity and the join button sit in a side panel on wide screens.
 3. With your own account, bookmark events and open **Saved events** or the dashboard preview. Saving does not reserve a place.
 4. Choose interests on **My profile**, then try **Recommendations** and **Explore** on the dashboard. Past registrations indicate interest, not verified physical attendance.
-5. Create an event to try visibility settings, the cover collection and organizer controls. Your organized events appear on the dashboard; other organizers' events appear on their public profiles.
+5. Create an event in five short steps (basics, time, place, access, cover) and watch the live card preview update as you type. Your organized events appear on the dashboard; other organizers' events appear on their public profiles.
 
 Hosted demo events are explicitly fictional. Their descriptions say **NOT A REAL EVENT**, venues are illustrative and dates do not refresh automatically. No shared admin credentials are published.
 
 ## Screenshots
 
-These screenshots use fictional demonstration events, locations and accounts. They do not contain real user records or private addresses. Dashboard, interests and audit-history images were refreshed on 8 November 2026. The remaining images are earlier captures and predate the compact card metadata changes.
+These screenshots use fictional demonstration events, locations and accounts. They do not contain real user records or private addresses. All images were captured on 12 December 2026 from the current orange redesign using browser fixtures.
 
-**Discover events:** illustrated covers, category icons, bookmarks, availability labels, search filters and numbered pages.
+**Discover events:** illustrated covers with date chips, category icons, bookmarks, capacity bars, search filters and numbered pages.
 
-![Desktop event discovery with covers, category icons, saved bookmarks, available places and pagination](assets/screenshots/events-desktop.png)
+![Desktop event discovery with four card columns, list/map/calendar switch and pagination](assets/screenshots/events-desktop.png)
 
 <details>
-<summary>More screenshots: dashboard, interests, audit history, saved events, profiles, event details and mobile</summary>
+<summary>More screenshots: dashboard, event details, create event, profiles, saved events, interests, audit history, dark mode and mobile</summary>
+
+**Dashboard:** a welcome header with four count tiles, six tabs for recommendations, exploration and personal event lists, and a "Next up for you" sidebar of upcoming registrations.
+
+![Dashboard with count tiles, recommendation tabs, three fictional recommended events and an upcoming-registrations sidebar](assets/screenshots/dashboard.png)
+
+**Event details:** the description, map and discussion on the left; date, location, capacity, join and save in a side panel, followed by attendee avatars and an organizer card with a follow button.
+
+![Two-column fictional event page with cover, map, comments, participation panel, attendee avatars and organizer card](assets/screenshots/event-details.png)
+
+**Create event:** five numbered steps with a sticky live card preview and a checklist of required details.
+
+![Stepped event form with live card preview, required-details checklist, map pin and visibility cards](assets/screenshots/create-event.png)
+
+**Category selection:** choose up to three categories and set the main one.
+
+![Three selected categories with main-category and remove controls](assets/screenshots/category-selection.png)
+
+**Cover library:** browse the bundled illustrations by category without uploading files.
+
+![Cover library filtered to outdoors and adventure illustrations](assets/screenshots/cover-library.png)
+
+**Organizer profile:** identity, rating and follow button with follower lists in a sidebar beside the organizer's events.
+
+![Fictional organizer profile with an identity sidebar and organized events beside it](assets/screenshots/organizer-profile.png)
 
 **Saved events:** a private wishlist with upcoming/ongoing events and a separate history view.
 
 ![Saved events page showing bookmarked demonstration events and upcoming/history controls](assets/screenshots/saved-events.png)
-
-**Dashboard:** six tabs separate recommendations, exploration and personal event lists; recommendations show up to three events.
-
-![Current dashboard with six tabs and three fictional recommended events](assets/screenshots/dashboard.png)
 
 **Private interests:** select categories on your own profile to personalize discovery.
 
@@ -91,27 +112,15 @@ These screenshots use fictional demonstration events, locations and accounts. Th
 
 **Audit history:** admins can filter and inspect staff actions, including moderator activity and before/after values.
 
-![Admin-only audit history showing fictional moderation actions and before/after details](assets/screenshots/audit-history.png)
+![Admin-only audit history showing fictional moderation actions](assets/screenshots/audit-history.png)
 
-**Organizer profile:** followers and following above the organizer's upcoming and past events.
+**Dark mode:** the same layout with dark surfaces and orange accents.
 
-![Fictional organizer profile with follower lists and organized events below them](assets/screenshots/organizer-profile.png)
-
-**Event summary:** a cover, description, visibility, selected categories, bookmark control and attendance/availability information.
-
-![Fictional acoustic event summary with cover, category badges, saved state and remaining places](assets/screenshots/event-details.png)
-
-**Cover library:** browse the bundled illustrations by category without uploading files.
-
-![Cover library filtered to outdoors and adventure illustrations](assets/screenshots/cover-library.png)
-
-**Category selection:** choose up to three categories and set the main one.
-
-![Three selected categories with main-category and remove controls](assets/screenshots/category-selection.png)
+![Event discovery in dark mode with illustrated cards](assets/screenshots/dark-mode.png)
 
 **Mobile discovery:** the same event cards and filters adapt to a narrow screen.
 
-<img src="assets/screenshots/events-mobile.png" alt="Mobile event list with responsive navigation and illustrated cards" width="320" />
+<img src="assets/screenshots/events-mobile.png" alt="Mobile event list with compact view switch and illustrated cards" width="320" />
 
 </details>
 
@@ -153,13 +162,13 @@ Open `http://localhost:5173`. The API defaults to `http://localhost:3000`. See t
 | `client/` | `npm run build` | Type-check and build the client |
 | `client/` | `npm run test:share` | Public-only metadata, escaping, preview fallbacks and sitemap responses |
 | `client/` | `npm run typecheck:tests` | Type-check browser tests and their configuration |
-| `client/` | `npm run test:browser` | Desktop/mobile authentication, accessibility, sessions, discovery, interests, dashboard tabs, audit access/contrast, event-form themes and SEO metadata |
+| `client/` | `npm run test:browser` | Desktop/mobile authentication, accessibility, sessions, discovery, interests, dashboard tabs and tiles, landing page choice, attendee list, audit access/contrast, event-form themes and validation, and SEO metadata |
 
-Before the first browser test run, use `npx playwright install chromium`. Browser tests run a local client with fictional API fixtures and block external requests; real Google OAuth and deployed hosting behavior require separate live verification.
+Before the first browser test run, use `npx playwright install chromium`. To use an installed Microsoft Edge instead, set `PLAYWRIGHT_CHANNEL=msedge`. Browser tests run a local client with fictional API fixtures and block external requests; real Google OAuth and deployed hosting behavior require separate live verification.
 
 The [CI workflow](.github/workflows/ci.yml) runs builds, lint, safety, backend, sharing and browser checks on pushes and pull requests. It uses an isolated PostgreSQL service and does not deploy the application or connect to Neon.
 
-The latest full local backend run passed **27 suites / 184 tests**, including a real PostgreSQL case with 5,000 fictional followers and 5,000 attendees, later-batch failure rollback, staff audit rollback and bounded reminders. The new audit and event-form browser checks reported six successful desktop/mobile cases; on Windows the runner remained open during teardown and required interruption after those results. These local checks do not establish the deployed version or live authenticated readiness.
+The latest full local backend run (12 December 2026) passed **27 suites / 185 tests**, including a real PostgreSQL case with 5,000 fictional followers and 5,000 attendees, later-batch failure rollback, staff audit rollback, bounded reminders, dashboard counts and the landing-page choice. The full browser suite passed all **72 desktop/mobile cases** locally with Edge, along with lint, both builds and browser-test type-checking. The 12 sharing checks and the client dependency audit (0 vulnerabilities) also passed that day. These local checks do not establish the deployed version or live authenticated readiness.
 
 ## Performance and free-hosting limits
 

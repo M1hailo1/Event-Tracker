@@ -21,7 +21,7 @@ test("interests preserve choices after failure, save and refresh recommendations
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { name: "Explore something new" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Your interests" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Manage your interests" }).click();
+  await page.getByRole("link", { name: "Manage interests" }).click();
   await expect(page.getByRole("region", { name: "Organized events" })).toHaveCount(0);
   await page.getByRole("checkbox", { name: "Music" }).check();
   await page.getByRole("button", { name: "Save interests" }).click();
@@ -32,7 +32,7 @@ test("interests preserve choices after failure, save and refresh recommendations
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { name: event.name })).toBeVisible();
   await expect(page.getByRole("list", { name: "Why these events were recommended" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Manage your interests" }).click();
+  await page.getByRole("link", { name: "Manage interests" }).click();
   await page.reload();
   await expect(page.getByRole("checkbox", { name: "Music" })).toBeChecked();
   await page.getByRole("checkbox", { name: "Music" }).uncheck();

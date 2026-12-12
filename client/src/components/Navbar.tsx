@@ -1,171 +1,93 @@
 import { isStaff } from "../utils/roles";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { CalendarDays, Menu, X } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { CalendarDays, Menu, Plus, X } from "lucide-react";
 import { useAuth } from "../context/useAuth";
 import NotificationBell from "./NotificationBell";
+import UserAvatar from "./UserAvatar";
+
+const pill = ({ isActive }: { isActive: boolean }) =>
+  `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+    ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
+    : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-200 dark:hover:bg-gray-700/60 dark:hover:text-white"}`;
+
+const menuItem = ({ isActive }: { isActive: boolean }) =>
+  `block rounded-lg px-3 py-2.5 text-sm font-medium ${isActive
+    ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200"
+    : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700/60"}`;
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const close = () => setIsMenuOpen(false);
 
-  function handleLogout() {
-    logout();
-    setIsMenuOpen(false);
-    navigate("/");
-  }
-
-  function handleLinkClick() {
-    setIsMenuOpen(false);
-  }
+  const links = user
+    ? [
+        { to: "/", label: "Events", end: true },
+        { to: "/dashboard", label: "Dashboard" },
+        { to: "/saved", label: "Saved events" },
+        ...(isStaff(user.role) ? [{ to: "/admin", label: user.role === "ADMIN" ? "Admin" : "Moderator" }] : []),
+      ]
+    : [{ to: "/", label: "Events", end: true }];
 
   return (
-    <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4">
-      <div className="max-w-5xl mx-auto flex items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-xl font-bold text-indigo-600 dark:text-indigo-400"
-          onClick={handleLinkClick}
-        >
-          <CalendarDays size={30} />
+    <nav className="border-b border-gray-200 bg-white px-4 py-3 sm:px-6 dark:border-gray-700 dark:bg-gray-800">
+      <div className="mx-auto flex max-w-[90rem] items-center gap-6">
+        <Link to="/" onClick={close} className="flex shrink-0 items-center gap-2 text-xl font-bold text-brand-600 dark:text-brand-400">
+          <CalendarDays size={28} aria-hidden="true" />
           <span>EventTracker</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-4">
-          {user ? (
-            <>
-              <Link
-                to="/dashboard"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Dashboard
-              </Link>
-              <Link to="/saved" onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">
-                Saved events
-              </Link>
-              <Link
-                to="/events/new"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Create event
-              </Link>
-              <Link
-                to="/profile"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                My profile
-              </Link>
-              {isStaff(user.role) && (
-                <Link
-                  to="/admin"
-                  className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-                >
-                  {user.role === "ADMIN" ? "Admin" : "Moderator"}
-                </Link>
-              )}
-              <button
-                onClick={handleLogout}
-                className="text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-400"
-              >
-                Sign out
-              </button>
-              <NotificationBell />
-            </>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Sign in
-              </Link>
-              <Link
-                to="/register"
-                className="text-sm font-medium bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700"
-              >
-                Register
-              </Link>
-            </>
-          )}
+        <div className="hidden items-center gap-1 lg:flex">
+          {links.map(link => <NavLink key={link.to} to={link.to} end={link.end} className={pill}>{link.label}</NavLink>)}
         </div>
 
-        <div className="lg:hidden flex items-center gap-4">
-          {user && <NotificationBell />}
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          {user ? (
+            <>
+              <Link to="/events/new" onClick={close}
+                className="hidden items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 sm:inline-flex">
+                <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
+                Create event
+              </Link>
+              <NotificationBell />
+              <NavLink to="/profile" onClick={close} aria-label="My profile" title="My profile"
+                className={({ isActive }) => `rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${isActive ? "ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-800" : "hover:opacity-90"}`}>
+                <UserAvatar id={user.id} name={user.name} />
+              </NavLink>
+            </>
+          ) : (
+            <div className="hidden items-center gap-2 sm:flex">
+              <NavLink to="/login" className={pill}>Sign in</NavLink>
+              <Link to="/register" className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">Register</Link>
+            </div>
+          )}
           <button
-            className="text-gray-700 dark:text-gray-300"
+            className="flex size-10 items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 lg:hidden dark:text-gray-200 dark:hover:bg-gray-700/60"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {isMenuOpen && (
-        <div className="lg:hidden max-w-5xl mx-auto mt-4 flex flex-col gap-3 pb-2">
-          {user ? (
-            <>
-              <Link
-                to="/dashboard"
-                onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Dashboard
-              </Link>
-              <Link to="/saved" onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400">
-                Saved events
-              </Link>
-              <Link
-                to="/events/new"
-                onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Create event
-              </Link>
-              <Link
-                to="/profile"
-                onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                My profile
-              </Link>
-              {isStaff(user.role) && (
-                <Link
-                  to="/admin"
-                  onClick={handleLinkClick}
-                  className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-                >
-                  {user.role === "ADMIN" ? "Admin" : "Moderator"}
-                </Link>
-              )}
-              <button
-                onClick={handleLogout}
-                className="text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-400 text-left"
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                onClick={handleLinkClick}
-                className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
-                Sign in
-              </Link>
-              <Link
-                to="/register"
-                onClick={handleLinkClick}
-                className="text-sm font-medium bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 inline-block w-fit"
-              >
-                Register
-              </Link>
-            </>
-          )}
+        <div className="mx-auto mt-3 max-w-[90rem] space-y-1 border-t border-gray-100 pt-3 pb-1 lg:hidden dark:border-gray-700">
+          {links.map(link => <NavLink key={link.to} to={link.to} end={link.end} onClick={close} className={menuItem}>{link.label}</NavLink>)}
+          {user && <>
+            <NavLink to="/profile" onClick={close} className={menuItem}>My profile</NavLink>
+            <Link to="/events/new" onClick={close}
+              className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 sm:hidden">
+              <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
+              Create event
+            </Link>
+          </>}
+          {!user && <div className="space-y-1 sm:hidden">
+            <NavLink to="/login" onClick={close} className={menuItem}>Sign in</NavLink>
+            <Link to="/register" onClick={close} className="mt-2 block rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand-700">Register</Link>
+          </div>}
         </div>
       )}
     </nav>

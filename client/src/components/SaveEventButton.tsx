@@ -19,7 +19,7 @@ export default function SaveEventButton({ eventId, compact = false }: { eventId:
         try { await toggle(eventId); }
         catch { setError("Could not update saved event. Please try again."); }
       }}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white p-2 text-sm font-medium shadow-sm hover:border-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 ${saved ? "text-indigo-600 dark:text-indigo-400" : "text-gray-600 dark:text-gray-300"}`}>
+      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white p-2 text-sm font-medium shadow-sm hover:border-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-gray-500 dark:bg-gray-800 ${saved ? "text-brand-600 dark:text-brand-400" : "text-gray-700 dark:text-gray-200"}`}>
       <Bookmark size={18} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
       {!compact && (pending.has(eventId) ? "Saving..." : loadError ? "Retry saved status" : saved ? "Saved" : "Save event")}
     </button>

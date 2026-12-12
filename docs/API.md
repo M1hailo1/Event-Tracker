@@ -66,11 +66,16 @@ Admin filters run before paging: users accept `search`, `role`, `status`; events
 | GET    | `/users/me` 🔒             | Current user profile  |
 | GET    | `/users/me/stats` 🔒       | Attendance statistics |
 | GET    | `/users/me/dashboard` 🔒   | Dashboard data        |
+| GET    | `/users/me/landing` 🔒     | Starting page choice  |
 | GET    | `/users/:id`               | Public user profile   |
 | POST   | `/users/:userId/follow` 🔒 | Follow a user         |
 | DELETE | `/users/:userId/follow` 🔒 | Unfollow a user       |
 | GET    | `/users/:userId/followers` | List followers        |
 | GET    | `/users/:userId/following` | List followed users   |
+
+The dashboard response includes `stats`: counts of upcoming events the user attends (`attending`, plus `nextAttendingDate`), saves (`saved`, `savedThisWeek`) and organizes (`organized`, with `peopleGoing` excluding the organizer), and the number of people followed (`following`, with `followingEvents` they can see). Counts use the same visibility and lifecycle rules as the dashboard lists.
+
+`/users/me/landing` returns `{ "landing": "dashboard" }` when the user attends, organizes or has saved at least one upcoming visible event, otherwise `{ "landing": "events" }`. The client uses it after sign-in and when the app is first opened at `/`.
 
 **Notifications**
 

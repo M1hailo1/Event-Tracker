@@ -107,6 +107,24 @@ isolated("Pagination and organizer profile visibility on PostgreSQL", () => {
     const seven = await request(app).get('/users/me/dashboard').set('Authorization', auth(token));
     expect(seven.body.registeredUpcomingEvents).toHaveLength(6);
     expect(seven.body.hasMore.registeredUpcomingEvents).toBe(true);
+    expect(seven.body.stats.attending).toBe(7);
+    expect(seven.body.stats.nextAttendingDate).toBe(seven.body.registeredUpcomingEvents[0].date);
+    const ownerDashboard = await request(app).get('/users/me/dashboard').set('Authorization', auth(generateToken(owner)));
+    const ownerRegistrations = await prisma.registration.count({ where: { status: 'CONFIRMED', userId: { not: owner }, event: { createdByUserId: owner, cancelledAt: null, date: { gt: new Date() } } } });
+    expect(ownerDashboard.body.stats.peopleGoing).toBe(ownerRegistrations);
+    expect(ownerDashboard.body.stats.peopleGoing).toBeGreaterThanOrEqual(7);
+  });
+
+  it('lands members with upcoming personal activity on the dashboard and new members on events', async () => {
+    const newcomer = await prisma.user.create({ data: { name: 'Pagination newcomer', email: 'pagination-newcomer@example.test' } });
+    const landing = (id: string) => request(app).get('/users/me/landing').set('Authorization', auth(generateToken(id)));
+    expect((await landing(newcomer.id)).body).toEqual({ landing: 'events' });
+    const saved = await createEvent('PUBLIC');
+    await prisma.savedEvent.create({ data: { userId: newcomer.id, eventId: saved.id } });
+    expect((await landing(newcomer.id)).body).toEqual({ landing: 'dashboard' });
+    await prisma.event.update({ where: { id: saved.id }, data: { cancelledAt: new Date() } });
+    expect((await landing(newcomer.id)).body).toEqual({ landing: 'events' });
+    expect((await landing(owner)).body).toEqual({ landing: 'dashboard' });
   });
 
   it('exposes only allowlisted public sharing details regardless of viewer privileges', async () => {

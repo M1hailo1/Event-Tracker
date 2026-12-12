@@ -154,14 +154,14 @@ export default function NotificationBell() {
     }}>
       <button
         onClick={handleToggle}
-        className="relative text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400"
+        className="relative flex size-10 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-700 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:border-brand-800 dark:hover:bg-brand-950 dark:hover:text-brand-200"
         aria-label="Notifications"
         aria-expanded={isOpen}
         aria-controls={panelId}
       >
-        <Bell size={22} />
+        <Bell size={19} aria-hidden="true" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] font-semibold leading-none">
+          <span className="absolute -top-1.5 -right-1.5 flex ring-2 ring-white dark:ring-gray-900 items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[11px] font-semibold leading-none">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -176,7 +176,7 @@ export default function NotificationBell() {
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllAsRead}
-                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
+                className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300"
               >
                 Mark all as read
               </button>
@@ -187,7 +187,7 @@ export default function NotificationBell() {
           {isLoading ? (
             <LoadingBlock label="Loading..." size={20} compact />
           ) : notifications.length === 0 ? (
-            <div className="px-4 py-6 text-sm text-gray-500 dark:text-gray-400 text-center">
+            <div className="px-4 py-6 text-sm text-gray-600 dark:text-gray-300 text-center">
               {error ? "" : "No notifications yet"}
             </div>
           ) : (
@@ -199,14 +199,14 @@ export default function NotificationBell() {
                     className={`w-full text-left px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-gray-700 flex gap-2 ${
                       notification.isRead
                         ? "bg-white dark:bg-gray-800"
-                        : "bg-indigo-50 dark:bg-indigo-950"
+                        : "bg-brand-50 dark:bg-brand-950"
                     }`}
                   >
                     <span
                       className={`mt-1.5 h-2 w-2 rounded-full flex-shrink-0 ${
                         notification.isRead
                           ? "bg-transparent"
-                          : "bg-indigo-600 dark:bg-indigo-400"
+                          : "bg-brand-600 dark:bg-brand-400"
                       }`}
                     />
                     <span className="flex-1">
@@ -214,7 +214,7 @@ export default function NotificationBell() {
                         {notification.message}
                         {notification.type !== "EVENT_JOINED" && notification.activityCount > 1 && ` (${notification.activityCount})`}
                       </span>
-                      <span className="block text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                      <span className="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                         {formatRelativeTime(notification.createdAt)}
                       </span>
                     </span>
@@ -223,7 +223,7 @@ export default function NotificationBell() {
               ))}
             </ul>
           )}
-          {(hasMore || error) && <button disabled={isLoading || loadingMore} onClick={loadMore} className="w-full px-4 py-3 text-sm text-indigo-600 dark:text-indigo-400 disabled:opacity-50">{loadingMore ? "Loading?" : error ? "Try again" : "Load more"}</button>}
+          {(hasMore || error) && <button disabled={isLoading || loadingMore} onClick={loadMore} className="w-full px-4 py-3 text-sm text-brand-600 dark:text-brand-400 disabled:opacity-50">{loadingMore ? "Loading?" : error ? "Try again" : "Load more"}</button>}
         </div>
       )}
     </div>

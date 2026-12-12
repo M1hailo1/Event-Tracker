@@ -5,6 +5,7 @@ import EventsListPage from "./pages/EventsListPage";
 import Navbar from "./components/Navbar";
 import PageMetadata from "./components/PageMetadata";
 import SessionNotice from "./components/SessionNotice";
+import LandingRedirect from "./components/LandingRedirect";
 import { SavedEventsProvider } from "./context/SavedEventsContext";
 
 const LoginPage = lazy(() => import("./pages/LoginPage"));
@@ -22,10 +23,11 @@ function App() {
   return (
     <BrowserRouter>
       <PageMetadata />
+      <LandingRedirect />
       <SavedEventsProvider>
         <Navbar />
         <SessionNotice />
-        <div className="max-w-5xl mx-auto px-6 py-8">
+        <div className="max-w-[90rem] mx-auto px-6 py-8">
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<EventsListPage />} />

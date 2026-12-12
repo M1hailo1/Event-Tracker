@@ -12,6 +12,7 @@ import {
 import type { PublicUser } from "../types";
 import { useAuth } from "../context/useAuth";
 import { PageSkeleton } from "../components/Skeleton";
+import UserAvatar from "../components/UserAvatar";
 
 function isActivelyBanned(bannedUntil: string | null | undefined): boolean {
   if (!bannedUntil) return false;
@@ -69,62 +70,54 @@ function UserProfile({ id }: { id: string | undefined }) {
   if (isLoading) return <PageSkeleton kind="profile" />;
   if (error) return <p className="text-red-600 dark:text-red-400">{error}</p>;
   if (!profile)
-    return <p className="text-gray-500 dark:text-gray-400">User not found</p>;
+    return <p className="text-gray-600 dark:text-gray-300">User not found</p>;
 
   if (currentUser && currentUser.id === profile.id) {
     return <Navigate to="/profile" replace />;
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl font-bold">
-              {profile.name.charAt(0).toUpperCase()}
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                  {profile.name}
-                </h1>
-                {profile.role !== "USER" && (
-                  <span className="text-xs font-medium bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded-full whitespace-nowrap">
-                    {profile.role === "ADMIN" ? "Admin" : "Moderator"}
-                  </span>
-                )}
-                {isActivelyBanned(profile.bannedUntil) && (
-                  <span className="text-xs font-medium bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 px-2 py-1 rounded-full whitespace-nowrap">
-                    {formatBanStatus(profile.bannedUntil!)}
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                Member since{" "}
-                {new Date(profile.createdAt).toLocaleDateString("en-GB")}
-              </p>
-              <div className="mt-2"><RatingDisplay rating={profile.organizerRating} label="Organizer rating" /></div>
-            </div>
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-8">
+      <aside className="space-y-6">
+        <section className="rounded-2xl border border-gray-200 bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800">
+          <UserAvatar id={profile.id} name={profile.name} size="xl" />
+          <h1 className="mt-4 break-words text-2xl font-bold text-gray-900 dark:text-gray-100">
+            {profile.name}
+          </h1>
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            {profile.role !== "USER" && (
+              <span className="text-xs font-medium bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 px-2 py-1 rounded-full whitespace-nowrap">
+                {profile.role === "ADMIN" ? "Admin" : "Moderator"}
+              </span>
+            )}
+            {isActivelyBanned(profile.bannedUntil) && (
+              <span className="text-xs font-medium bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-400 px-2 py-1 rounded-full">
+                {formatBanStatus(profile.bannedUntil!)}
+              </span>
+            )}
           </div>
-
+          <div className="mt-3 flex justify-center"><RatingDisplay rating={profile.organizerRating} label="Organizer rating" /></div>
+          <p className="mt-2 text-xs text-gray-600 dark:text-gray-300">
+            Member since{" "}
+            {new Date(profile.createdAt).toLocaleDateString("en-GB")}
+          </p>
           {currentUser && (
             <button
               onClick={handleFollowToggle}
               disabled={isFollowActionLoading}
-              className={
+              className={`mt-5 w-full rounded-xl px-4 py-2.5 font-semibold disabled:opacity-50 ${
                 isFollowing
-                  ? "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium px-4 py-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
-                  : "bg-indigo-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50"
-              }
+                  ? "bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600"
+                  : "bg-brand-600 text-white hover:bg-brand-700"
+              }`}
             >
               {isFollowing ? "Unfollow" : "Follow"}
             </button>
           )}
-        </div>
-      </div>
+        </section>
 
-
-      <FollowLists key={`follows:${profile.id}`} userId={profile.id} refreshKey={Number(isFollowing)} />
+        <FollowLists key={`follows:${profile.id}`} userId={profile.id} refreshKey={Number(isFollowing)} />
+      </aside>
 
       <OrganizerEvents key={`events:${profile.id}`} userId={profile.id} name={profile.name} refreshKey={Number(isFollowing)} />
     </div>

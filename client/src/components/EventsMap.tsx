@@ -38,8 +38,8 @@ export default function EventsMap({ events }: EventsMapProps) {
     <MapContainer
       center={DEFAULT_CENTER}
       zoom={12}
-      style={{ height: "600px", width: "100%" }}
-      className="rounded-xl"
+      style={{ height: "clamp(420px, 72vh, 820px)", width: "100%" }}
+      className="rounded-2xl"
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

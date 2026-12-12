@@ -1,11 +1,34 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --color-brand-800: #7c2d12;
+  --color-brand-900: #5c2310;
+  --color-brand-950: #431407;
+}
+
 html {
-  background-color: #f9fafb;
+  background-color: #f3f4f6;
 }
 html.dark {
-  background-color: #111827;
+  background-color: #0b1120;
+}
+
+::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.dark ::placeholder {
+  color: #9ca3af;
 }
 body {
   background-color: inherit;

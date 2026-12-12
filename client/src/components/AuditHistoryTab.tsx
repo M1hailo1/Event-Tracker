@@ -4,7 +4,7 @@ import Pagination from "./Pagination";
 import LoadingBlock from "./LoadingBlock";
 import { formatEventDate } from "../utils/formatDate";
 
-const inputClass = "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100";
+const inputClass = "mt-1 w-full rounded-lg border border-gray-400 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-gray-500 dark:bg-gray-900 dark:text-gray-100";
 
 const detailLabels: Record<string, string> = {
   bannedUntil: "Banned until", banReason: "Ban reason", categoryId: "Primary category ID",
@@ -14,11 +14,11 @@ const detailLabels: Record<string, string> = {
 };
 
 function DetailValue({ value, depth = 0 }: { value: unknown; depth?: number }) {
-  if (value === null) return <span className="text-gray-500 dark:text-gray-400">Not set</span>;
+  if (value === null) return <span className="text-gray-600 dark:text-gray-300">Not set</span>;
   if (Array.isArray(value)) return <>{value.length ? value.map(String).join(", ") : "None"}</>;
   if (typeof value === "object") return <dl className={depth === 0 ? "grid gap-3 sm:grid-cols-2" : "space-y-3"}>
     {Object.entries(value as Record<string, unknown>).sort(([a], [b]) => (a === "before" ? -1 : a === "after" ? 1 : 0) - (b === "before" ? -1 : b === "after" ? 1 : 0)).map(([key, item]) => <div key={key} className={depth === 0 ? "audit-detail-panel min-w-0 rounded-lg p-3" : "min-w-0"}>
-      <dt className="mb-1 text-xs font-medium capitalize text-gray-500 dark:text-gray-400">{detailLabels[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2")}</dt>
+      <dt className="mb-1 text-xs font-medium capitalize text-gray-600 dark:text-gray-300">{detailLabels[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2")}</dt>
       <dd className="whitespace-pre-wrap break-words"><DetailValue value={item} depth={depth + 1} /></dd>
     </div>)}
   </dl>;
@@ -59,7 +59,7 @@ export default function AuditHistoryTab() {
   }, [action, actor, from, to, page, refresh, requestKey]);
 
   return <section aria-label="Audit history" className="space-y-4 text-gray-900 dark:text-gray-100">
-    <p className="text-sm text-gray-500 dark:text-gray-400">Staff actions recorded from the introduction of audit history onward. Date filters use UTC; times below use your local timezone.</p>
+    <p className="text-sm text-gray-600 dark:text-gray-300">Staff actions recorded from the introduction of audit history onward. Date filters use UTC; times below use your local timezone.</p>
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <label className="text-sm">Action<select aria-label="Action" className={inputClass} value={action} onChange={e => { setAction(e.target.value); setPage(1); }}>
         <option value="">All actions</option>{Object.entries(auditActions).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -68,15 +68,15 @@ export default function AuditHistoryTab() {
       <label className="text-sm">From (UTC)<input type="date" className={inputClass} value={from} onChange={e => { setFrom(e.target.value); setPage(1); }} /></label>
       <label className="text-sm">To (UTC)<input type="date" className={inputClass} value={to} onChange={e => { setTo(e.target.value); setPage(1); }} /></label>
     </div>
-    <button type="button" onClick={() => setRefresh(n => n + 1)} disabled={loading} className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-50 dark:border-gray-600 dark:hover:bg-gray-800">Refresh history</button>
-    {loading ? <LoadingBlock label="Loading audit history..." /> : error ? <p role="alert" className="text-red-600 dark:text-red-400">{error} <button className="underline" onClick={() => setRefresh(n => n + 1)}>Retry</button></p> : items.length === 0 ? <p className="text-sm text-gray-500 dark:text-gray-400">No recorded actions match these filters.</p> : <ol className="space-y-3">
+    <button type="button" onClick={() => setRefresh(n => n + 1)} disabled={loading} className="rounded-lg border border-gray-400 px-3 py-2 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-gray-500 dark:hover:bg-gray-800">Refresh history</button>
+    {loading ? <LoadingBlock label="Loading audit history..." /> : error ? <p role="alert" className="text-red-600 dark:text-red-400">{error} <button className="underline" onClick={() => setRefresh(n => n + 1)}>Retry</button></p> : items.length === 0 ? <p className="text-sm text-gray-600 dark:text-gray-300">No recorded actions match these filters.</p> : <ol className="space-y-3">
       {items.map(entry => <li key={entry.id} className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-        <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="font-medium">{auditActions[entry.action]}</h2><time dateTime={entry.createdAt} className="text-xs text-gray-500 dark:text-gray-400">{formatEventDate(entry.createdAt)}</time></div>
-        <p className="mt-1 break-words text-sm">{entry.actorName} <span className="text-gray-500 dark:text-gray-400">({entry.actorRole === "ADMIN" ? "Admin" : "Moderator"})</span></p>
+        <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="font-medium">{auditActions[entry.action]}</h2><time dateTime={entry.createdAt} className="text-xs text-gray-600 dark:text-gray-300">{formatEventDate(entry.createdAt)}</time></div>
+        <p className="mt-1 break-words text-sm">{entry.actorName} <span className="text-gray-600 dark:text-gray-300">({entry.actorRole === "ADMIN" ? "Admin" : "Moderator"})</span></p>
         <p className="mt-1 break-words text-sm">{entry.targetLabel}</p>
-        <details className="mt-3 text-sm"><summary className="cursor-pointer text-indigo-600 dark:text-indigo-400">View details</summary><dl className="mt-3 space-y-2">
-          <div><dt className="text-xs text-gray-500 dark:text-gray-400">Staff ID</dt><dd className="break-all">{entry.actorId}</dd></div>
-          <div><dt className="text-xs text-gray-500 dark:text-gray-400">Target ({entry.targetType.toLowerCase().replaceAll("_", " ")})</dt><dd className="break-all">{entry.targetId}</dd></div>
+        <details className="mt-3 text-sm"><summary className="cursor-pointer text-brand-600 dark:text-brand-400">View details</summary><dl className="mt-3 space-y-2">
+          <div><dt className="text-xs text-gray-600 dark:text-gray-300">Staff ID</dt><dd className="break-all">{entry.actorId}</dd></div>
+          <div><dt className="text-xs text-gray-600 dark:text-gray-300">Target ({entry.targetType.toLowerCase().replaceAll("_", " ")})</dt><dd className="break-all">{entry.targetId}</dd></div>
         </dl><div className="mt-3"><DetailValue value={entry.details} /></div></details>
       </li>)}
     </ol>}

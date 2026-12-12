@@ -37,11 +37,11 @@ export default function BanUserModal({
         <h2 id={titleId} className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1">
           Ban {userName}
         </h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
           Choose how long this user should be banned.
         </p>
 
-        <label htmlFor="ban-reason" className="block text-sm text-gray-700 dark:text-gray-300 mb-1">
+        <label htmlFor="ban-reason" className="block text-sm text-gray-700 dark:text-gray-200 mb-1">
           Reason (optional, shown to the user)
         </label>
         <textarea
@@ -51,7 +51,7 @@ export default function BanUserModal({
           onChange={(e) => setReason(e.target.value)}
           maxLength={500}
           rows={3}
-          className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 text-sm mb-4"
+          className="w-full border border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 text-sm mb-4"
         />
 
         <div className="grid grid-cols-2 gap-2 mb-4">
@@ -64,7 +64,7 @@ export default function BanUserModal({
                 try { await onConfirm(opt.value, reason.trim()); }
                 catch (err) { const detail = isAxiosError(err) ? err.response?.data?.error : null; setError(typeof detail === "string" ? detail : "Failed to ban user. Please try again."); setBusy(false); }
               }}
-              className="border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-red-400 dark:hover:border-red-500 hover:text-red-600 dark:hover:text-red-400"
+              className="border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-red-400 dark:hover:border-red-500 hover:text-red-600 dark:hover:text-red-400"
             >
               {opt.label}
             </button>
@@ -74,12 +74,12 @@ export default function BanUserModal({
         <button
           disabled={busy}
           onClick={onCancel}
-          className="w-full text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 py-1"
+          className="w-full text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 py-1"
         >
           Cancel
         </button>
         {error && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
-        {busy && <p role="status" className="mt-3 text-sm text-gray-500">Saving…</p>}
+        {busy && <p role="status" className="mt-3 text-sm text-gray-600 dark:text-gray-300">Saving…</p>}
       </div>
     </dialog>
   );

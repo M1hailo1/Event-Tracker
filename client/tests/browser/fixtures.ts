@@ -47,6 +47,7 @@ export const test = base.extend<{ api: FakeApi }>({
       let data: unknown;
       if (path === "/users/me") data = viewer;
       else if (path === "/users/me/interests") data = [];
+      else if (path === "/users/me/landing") data = { landing: "events" };
       else if (path === "/auth/login" || path === "/auth/register") data = { user: viewer, token: api.nextToken };
       else if (path === "/events/saved-ids") data = [];
       else if (path === "/events") data = url.searchParams.has("page") ? eventPage() : [event];
@@ -54,6 +55,8 @@ export const test = base.extend<{ api: FakeApi }>({
       else if (path === `/events/${event.id}/share`) data = event;
       else if (path === `/events/${event.id}/attendees`) data = eventPage([]);
       else if (path === `/events/${event.id}/comments`) data = { comments: [], nextCursor: null };
+      else if (path === "/users/organizer") data = { id: "organizer", name: "Demo Organizer", role: "USER", createdAt: "2026-01-01T00:00:00.000Z", organizerRating: { average: 4.5, count: 2 } };
+      else if (path === "/users/organizer/followers") data = { ...eventPage([]), isFollowing: false };
       else if (path === "/categories") data = [{ id: "music", name: "Music", isCustom: false }];
       else if (path === "/notifications/unread-count") data = { count: 0 };
       else if (path === `/notifications/events/${event.id}/read`) data = { success: true };

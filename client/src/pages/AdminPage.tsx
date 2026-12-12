@@ -1,3 +1,4 @@
+import { CalendarClock, CalendarDays, Shield, ShieldCheck, Tags, Ticket, Users, type LucideIcon } from "lucide-react";
 import Pagination from "../components/Pagination";
 import AuditHistoryTab from "../components/AuditHistoryTab";
 import { getAdminUserPage, getAdminEventPage } from "../api/adminApi";
@@ -37,7 +38,7 @@ import BanUserModal from "../components/BanUserModal";
 type Tab = "overview" | "users" | "events" | "reports" | "audit";
 
 const inputClass =
-  "w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500";
+  "w-full border border-gray-400 dark:border-gray-500 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500";
 
 const visibilityLabels: Record<EventVisibility, string> = {
   PUBLIC: "Public",
@@ -45,13 +46,16 @@ const visibilityLabels: Record<EventVisibility, string> = {
   INVITE_ONLY: "Invite only",
 };
 
-function StatCard({ label, value }: { label: string; value: number }) {
+function StatCard({ label, value, icon: Icon }: { label: string; value: number; icon: LucideIcon }) {
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-5 py-4">
-      <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
-      <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-        {value}
-      </p>
+    <div className="flex items-center gap-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl px-5 py-4">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300"><Icon size={20} aria-hidden="true" /></span>
+      <div>
+        <p className="text-sm text-gray-600 dark:text-gray-300">{label}</p>
+        <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+          {value}
+        </p>
+      </div>
     </div>
   );
 }
@@ -73,17 +77,18 @@ function OverviewTab() {
   if (!stats) return <LoadingBlock label="Loading stats..." />;
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-      <StatCard label="Total users" value={stats.userCount} />
-      <StatCard label="Admins" value={stats.adminCount} />
-      <StatCard label="Moderators" value={stats.moderatorCount} />
-      <StatCard label="Events" value={stats.eventCount} />
-      <StatCard label="Upcoming events" value={stats.upcomingEventCount} />
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StatCard label="Total users" value={stats.userCount} icon={Users} />
+      <StatCard label="Admins" value={stats.adminCount} icon={ShieldCheck} />
+      <StatCard label="Moderators" value={stats.moderatorCount} icon={Shield} />
+      <StatCard label="Events" value={stats.eventCount} icon={CalendarDays} />
+      <StatCard label="Upcoming events" value={stats.upcomingEventCount} icon={CalendarClock} />
       <StatCard
         label="Confirmed registrations"
         value={stats.registrationCount}
+        icon={Ticket}
       />
-      <StatCard label="Categories" value={stats.categoryCount} />
+      <StatCard label="Categories" value={stats.categoryCount} icon={Tags} />
     </div>
   );
 }
@@ -189,7 +194,7 @@ function UsersTab() {
 
   function RoleAction({ targetUser }: { targetUser: AdminUser }) {
     if (currentUser?.role !== "ADMIN" || targetUser.role === "ADMIN") return null;
-    return <button type="button" disabled={changingRole !== null} onClick={() => setRoleTarget(targetUser)} className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-medium whitespace-nowrap text-indigo-700 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-50 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 dark:hover:bg-indigo-900">
+    return <button type="button" disabled={changingRole !== null} onClick={() => setRoleTarget(targetUser)} className="inline-flex min-h-9 w-full items-center justify-center rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-medium whitespace-nowrap text-brand-700 hover:bg-brand-100 focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-brand-800 dark:bg-brand-950 dark:text-brand-300 dark:hover:bg-brand-900">
       {changingRole === targetUser.id ? "Saving..." : targetUser.role === "MODERATOR" ? "Remove moderator" : "Make moderator"}
     </button>;
   }
@@ -220,11 +225,13 @@ function UsersTab() {
           type="text"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+          aria-label="Search users by name or email"
           placeholder="Search by name or email..."
           className={inputClass}
         />
         <select
           value={roleFilter}
+          aria-label="Filter by role"
           onChange={(e) => { setRoleFilter(e.target.value as RoleFilter); setPage(1); }}
           className={inputClass}
         >
@@ -235,6 +242,7 @@ function UsersTab() {
         </select>
         <select
           value={statusFilter}
+          aria-label="Filter by status"
           onChange={(e) => { setStatusFilter(e.target.value as StatusFilter); setPage(1); }}
           className={inputClass}
         >
@@ -247,9 +255,9 @@ function UsersTab() {
       {error && <p role="alert">{error} <button onClick={() => setRefresh(n => n + 1)}>Try again</button></p>}
       {isLoading && <LoadingBlock label="Loading users..." />}
       {/* Desktop table */}
-      <div className="hidden md:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-x-auto">
+      <div className="hidden md:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-x-auto">
         <table className="w-full min-w-[850px] text-sm">
-          <thead className="bg-gray-50 dark:bg-gray-800 text-left text-gray-500 dark:text-gray-400">
+          <thead className="bg-gray-50 dark:bg-gray-800 text-left text-gray-600 dark:text-gray-300">
             <tr>
               <th className="px-4 py-3 font-medium">User</th>
               <th className="px-4 py-3 font-medium">Role</th>
@@ -268,19 +276,19 @@ function UsersTab() {
                 <td className="px-4 py-3">
                   <Link
                     to={`/users/${u.id}`}
-                    className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     {u.name}
                   </Link>
-                  <p className="mt-1 max-w-56 break-words text-xs text-gray-500 dark:text-gray-400">{u.email}</p>
+                  <p className="mt-1 max-w-56 break-words text-xs text-gray-600 dark:text-gray-300">{u.email}</p>
                 </td>
                 <td className="px-4 py-3">
                   {isStaff(u.role) ? (
-                    <span className="text-xs font-medium bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded-full whitespace-nowrap">
+                    <span className="text-xs font-medium bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 px-2 py-1 rounded-full whitespace-nowrap">
                       {u.role === "ADMIN" ? "Admin" : "Moderator"}
                     </span>
                   ) : (
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                    <span className="text-xs text-gray-600 dark:text-gray-300">
                       User
                     </span>
                   )}
@@ -288,14 +296,14 @@ function UsersTab() {
                 <td className="px-4 py-3">
                   <BanStatusBadge bannedUntil={u.bannedUntil} />
                   {isActivelyBanned(u.bannedUntil) && u.banReason && (
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 break-words">Reason: {u.banReason}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 break-words">Reason: {u.banReason}</p>
                   )}
                 </td>
-                <td className="px-4 py-3 text-gray-600 dark:text-gray-400">
+                <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
                   <p className="whitespace-nowrap">{u._count.events} events</p>
-                  <p className="mt-1 whitespace-nowrap text-xs text-gray-500 dark:text-gray-400">{u._count.registrations} registrations</p>
+                  <p className="mt-1 whitespace-nowrap text-xs text-gray-600 dark:text-gray-300">{u._count.registrations} registrations</p>
                 </td>
-                <td className="px-4 py-3 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                   {new Date(u.createdAt).toLocaleDateString("en-GB")}
                 </td>
                 <td className="w-48 px-4 py-3">
@@ -310,7 +318,7 @@ function UsersTab() {
         </table>
 
         {!isLoading && !error && filteredUsers.length === 0 && (
-          <p className="text-center text-sm text-gray-500 dark:text-gray-400 py-6">
+          <p className="text-center text-sm text-gray-600 dark:text-gray-300 py-6">
             No users match your filters.
           </p>
         )}
@@ -321,22 +329,22 @@ function UsersTab() {
         {filteredUsers.map((u) => (
           <div
             key={u.id}
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-4"
           >
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="min-w-0">
                 <Link
                   to={`/users/${u.id}`}
-                  className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+                  className="font-medium text-brand-600 dark:text-brand-400 hover:underline"
                 >
                   {u.name}
                 </Link>
-                <p className="break-words text-xs text-gray-500 dark:text-gray-400">
+                <p className="break-words text-xs text-gray-600 dark:text-gray-300">
                   {u.email}
                 </p>
               </div>
               {isStaff(u.role) && (
-                <span className="text-xs font-medium bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded-full whitespace-nowrap">
+                <span className="text-xs font-medium bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 px-2 py-1 rounded-full whitespace-nowrap">
                   {u.role === "ADMIN" ? "Admin" : "Moderator"}
                 </span>
               )}
@@ -345,11 +353,11 @@ function UsersTab() {
             <div className="mb-3">
               <BanStatusBadge bannedUntil={u.bannedUntil} />
               {isActivelyBanned(u.bannedUntil) && u.banReason && (
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 break-words">Reason: {u.banReason}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 break-words">Reason: {u.banReason}</p>
               )}
             </div>
 
-            <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-3">
+            <div className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-300 mb-3">
               <span>{u._count.events} events</span>
               <span>{u._count.registrations} registrations</span>
               <span>
@@ -365,7 +373,7 @@ function UsersTab() {
         ))}
 
         {!isLoading && !error && filteredUsers.length === 0 && (
-          <p className="text-center text-sm text-gray-500 dark:text-gray-400 py-6">
+          <p className="text-center text-sm text-gray-600 dark:text-gray-300 py-6">
             No users match your filters.
           </p>
         )}
@@ -442,15 +450,15 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
     const canCancel = (!event.cancelledAt && getEventState(event) !== "ENDED") || (event.cancelledAt && event.isRecurring && !event.recurrenceStopped);
     return <>
       {canCancel && <button onClick={() => setCancellingEvent(event)} className="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline">{event.cancelledAt ? "Stop series" : "Cancel event"}</button>}
-      {!event.cancelledAt && <Link to={`/events/${event.id}/edit`} className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Edit</Link>}
-      <button onClick={() => handleDelete(event.id, event.name)} className="text-xs text-gray-500 dark:text-gray-400 hover:underline">Permanently delete</button>
+      {!event.cancelledAt && <Link to={`/events/${event.id}/edit`} className="text-sm text-brand-600 dark:text-brand-400 hover:underline">Edit</Link>}
+      <button onClick={() => handleDelete(event.id, event.name)} className="text-xs text-gray-600 dark:text-gray-300 hover:underline">Permanently delete</button>
     </>;
   }
 
   return (
     <div>
       {confirmationDialog}
-      {selectedEventId && <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
+      {selectedEventId && <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-700 dark:border-brand-800 dark:bg-brand-950 dark:text-brand-200">
         <span>Managing the selected event.</span>
         <button className="font-medium underline underline-offset-2" onClick={() => setParams(current => { const next = new URLSearchParams(current); next.delete("event"); return next; })}>Show all events</button>
       </div>}
@@ -462,6 +470,7 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
           type="text"
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+          aria-label="Search events by name or organizer"
           placeholder="Search by event or organizer..."
           className={inputClass}
         />
@@ -469,6 +478,7 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
           options={[{ value: "", label: "All categories" }, ...categories.map(category => ({ value: category.id, label: category.name }))]} />
         <select
           value={visibilityFilter}
+          aria-label="Filter by visibility"
           onChange={(e) => { setVisibilityFilter(e.target.value as VisibilityFilter); setPage(1); }}
           className={inputClass}
         >
@@ -482,13 +492,13 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
       {error && <p role="alert">{error} <button onClick={() => setRefresh(n => n + 1)}>Try again</button></p>}
       {isLoading && <LoadingBlock label="Loading events..." />}
       {/* Desktop table */}
-      <div className="hidden xl:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl">
+      <div className="hidden xl:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl">
         <table className="w-full table-fixed text-sm">
           <colgroup>
             <col className="w-[21%]" /><col className="w-[13%]" /><col className="w-[17%]" />
             <col className="w-[12%]" /><col className="w-[14%]" /><col className="w-[10%]" /><col className="w-[13%]" />
           </colgroup>
-          <thead className="bg-gray-50 dark:bg-gray-800 text-left text-gray-500 dark:text-gray-400">
+          <thead className="bg-gray-50 dark:bg-gray-800 text-left text-gray-600 dark:text-gray-300">
             <tr>
               <th className="px-3 py-3 font-medium">Name</th>
               <th className="px-3 py-3 font-medium">Organizer</th>
@@ -508,25 +518,25 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
                 <td className="px-3 py-3">
                   <Link
                     to={`/events/${e.id}`}
-                    className="break-words text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="break-words text-brand-600 dark:text-brand-400 hover:underline"
                   >
                     {e.name}
                   </Link>
                   <div className="mt-1"><Availability event={e} /></div>
                 </td>
-                <td className="px-3 py-3 text-gray-600 dark:text-gray-400 break-words">
+                <td className="px-3 py-3 text-gray-700 dark:text-gray-300 break-words">
                   {e.createdBy?.name ?? "—"}
                 </td>
-                <td className="px-3 py-3 text-gray-600 dark:text-gray-400 break-words">
+                <td className="px-3 py-3 text-gray-700 dark:text-gray-300 break-words">
                   {getEventCategories(e).map(category => category.name).join(", ") || "—"}
                 </td>
-                <td className="px-3 py-3 text-gray-500 dark:text-gray-400 break-words">
+                <td className="px-3 py-3 text-gray-600 dark:text-gray-300 break-words">
                   {visibilityLabels[e.visibility]}
                 </td>
-                <td className="px-3 py-3 text-gray-500 dark:text-gray-400 break-words">
+                <td className="px-3 py-3 text-gray-600 dark:text-gray-300 break-words">
                   {formatEventDate(e.date)}
                 </td>
-                <td className="px-3 py-3 text-gray-600 dark:text-gray-400">
+                <td className="px-3 py-3 text-gray-700 dark:text-gray-300">
                   {e._count?.registrations ?? 0}
                 </td>
                 <td className="px-3 py-3 text-right break-words">
@@ -540,7 +550,7 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
         </table>
 
         {!isLoading && !error && filteredEvents.length === 0 && (
-          <p className="text-center text-sm text-gray-500 dark:text-gray-400 py-6">
+          <p className="text-center text-sm text-gray-600 dark:text-gray-300 py-6">
             No events match your filters.
           </p>
         )}
@@ -551,24 +561,24 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
         {filteredEvents.map((e) => (
           <div
             key={e.id}
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4"
+            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-4"
           >
             <Link
               to={`/events/${e.id}`}
-              className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="font-medium text-brand-600 dark:text-brand-400 hover:underline"
             >
               {e.name}
             </Link>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
               <span className="mb-1 block"><Availability event={e} /></span>
               by {e.createdBy?.name ?? "—"} · {getEventCategories(e).map(category => category.name).join(", ") || "—"}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-gray-600 dark:text-gray-300">
               {formatEventDate(e.date)} · {visibilityLabels[e.visibility]}
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-3">
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+              <span className="text-xs text-gray-600 dark:text-gray-300">
                 {e._count?.registrations ?? 0} registrations
               </span>
               <div className="flex flex-wrap items-center gap-3">
@@ -579,7 +589,7 @@ function EventList({ selectedEventId }: { selectedEventId: string }) {
         ))}
 
         {!isLoading && !error && filteredEvents.length === 0 && (
-          <p className="text-center text-sm text-gray-500 dark:text-gray-400 py-6">
+          <p className="text-center text-sm text-gray-600 dark:text-gray-300 py-6">
             No events match your filters.
           </p>
         )}
@@ -598,13 +608,13 @@ export default function AdminPage() {
   if (authLoading && !user) return <LoadingBlock label="Loading admin panel..." />;
   if (!user) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">You must be logged in.</p>
+      <p className="text-gray-600 dark:text-gray-300">You must be logged in.</p>
     );
   }
 
   if (!isStaff(user.role)) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">
+      <p className="text-gray-600 dark:text-gray-300">
         You don't have access to this page.
       </p>
     );
@@ -620,19 +630,20 @@ export default function AdminPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+      <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-6">
         {user.role === "ADMIN" ? "Admin" : "Moderator"}
       </h1>
 
-      <div className="flex flex-wrap gap-2 mb-6 border-b border-gray-200 dark:border-gray-700">
+      <div className="flex gap-1 overflow-x-auto mb-6 border-b border-gray-200 dark:border-gray-700">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setParams(current => { const next = new URLSearchParams(current); next.set("tab", t.key); if (t.key !== "events") next.delete("event"); return next; })}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
+            aria-current={tab === t.key ? "page" : undefined}
+            className={`shrink-0 px-4 py-3 text-sm border-b-[3px] ${
               tab === t.key
-                ? "border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400"
-                : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                ? "border-brand-500 dark:border-brand-400 font-semibold text-brand-700 dark:text-brand-300"
+                : "border-transparent font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
             }`}
           >
             {t.label}

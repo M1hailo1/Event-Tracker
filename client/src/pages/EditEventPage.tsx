@@ -31,14 +31,14 @@ export default function EditEventPage() {
 
   if (isLoading) return <PageSkeleton kind="form" />;
   if (error) return <p className="text-red-600 dark:text-red-400">{error}</p>;
-  if (!event) return <p className="text-gray-500 dark:text-gray-400">Event not found</p>;
+  if (!event) return <p className="text-gray-600 dark:text-gray-300">Event not found</p>;
 
   const isOwner = user?.id === event.createdByUserId;
   const isAdmin = isStaff(user?.role);
 
   if (!user || (!isOwner && !isAdmin)) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">
+      <p className="text-gray-600 dark:text-gray-300">
         You don't have permission to edit this event.
       </p>
     );
@@ -56,11 +56,11 @@ export default function EditEventPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+      <h1 className="mb-6 text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
         Edit event
       </h1>
       {!isOwner && (
-        <p className="text-sm text-amber-600 dark:text-amber-400 mb-4">
+        <p className="text-sm text-amber-700 dark:text-amber-400 mb-4">
           You are editing this event as a staff member.
         </p>
       )}

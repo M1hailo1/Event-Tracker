@@ -83,7 +83,19 @@ export interface UserStats {
   topCategory: CategoryCount | null;
 }
 
+export interface DashboardStats {
+  attending: number;
+  nextAttendingDate: string | null;
+  saved: number;
+  savedThisWeek: number;
+  organized: number;
+  peopleGoing: number;
+  following: number;
+  followingEvents: number;
+}
+
 export interface DashboardData {
+  stats?: DashboardStats;
   recommendedEvents?: (Event & { recommendationReason?: string })[];
   exploreEvents?: Event[];
   hasMore: { myUpcomingEvents: boolean; registeredUpcomingEvents: boolean; followingUpcomingEvents: boolean; savedUpcomingEvents: boolean };

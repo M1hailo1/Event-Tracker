@@ -10,7 +10,7 @@ import { loginPasswordSchema, registrationPasswordSchema } from "../utils/passwo
 const registerSchema = z.object({
   email: z.string().email(),
   password: registrationPasswordSchema,
-  name: z.string().min(2),
+  name: z.string().trim().min(2, "Name must be at least 2 characters"),
 });
 
 if (!process.env.GOOGLE_CLIENT_ID) {

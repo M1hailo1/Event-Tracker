@@ -14,16 +14,16 @@ import { notifyEventFollowers, notifyEventRegistrations, notificationTransaction
 
 export const baseEventSchema = z.object({
   coverId: z.enum(eventCoverIds).nullable().optional(),
-  name: z.string().min(2),
+  name: z.string().trim().min(2, "Title must be at least 2 characters"),
   description: z.string().optional(),
   categoryId: z.string().uuid().optional(),
   categoryIds: z.array(z.string().uuid()).min(1).max(3).refine(ids => new Set(ids).size === ids.length, "Choose distinct categories").optional(),
   date: z.string().datetime(),
   endDate: z.string().datetime().nullable().optional(),
-  location: z.string().min(2),
+  location: z.string().trim().min(2, "Enter an address or place name of at least 2 characters"),
   latitude: z.number(),
   longitude: z.number(),
-  maxCapacity: z.number().int().positive().optional(),
+  maxCapacity: z.number().int("Capacity must be a whole number").positive("Capacity must be at least 1").optional(),
   isRecurring: z.boolean().optional().default(false),
   recurrencePattern: z
     .enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"])

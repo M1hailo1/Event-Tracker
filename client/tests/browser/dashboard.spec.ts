@@ -6,6 +6,7 @@ test("dashboard tabs show one section and support keyboard navigation", async ({
     recommendedEvents: [event], exploreEvents: [{ ...event, id: "explore", name: "Explore fixture" }],
     savedUpcomingEvents: [event], registeredUpcomingEvents: [], myUpcomingEvents: [], followingUpcomingEvents: [],
     hasMore: { savedUpcomingEvents: true },
+    stats: { attending: 0, nextAttendingDate: null, saved: 7, savedThisWeek: 2, organized: 3, peopleGoing: 41, following: 12, followingEvents: 5 },
   } });
   await page.goto("/dashboard");
   await expect(page.getByRole("tab", { name: "Recommendations", exact: true })).toHaveAttribute("aria-selected", "true");
@@ -27,6 +28,10 @@ test("dashboard tabs show one section and support keyboard navigation", async ({
   await expect(page.getByRole("heading", { name: "Recommended for you" })).toBeVisible();
   await page.getByRole("tab", { name: "Your events", exact: true }).click();
   await expect(page.getByRole("link", { name: "Create an event", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Your events 3 41 people going/ })).toBeVisible();
+  await page.getByRole("button", { name: /^Following 12 5 upcoming events/ }).click();
+  await expect(page.getByRole("tab", { name: "Following", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: /^Attending 0 Nothing planned yet/ })).toBeVisible();
 });
 
 test("exploration tab stays available without recommendations or exploration results", async ({ page }) => {

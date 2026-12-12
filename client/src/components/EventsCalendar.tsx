@@ -80,21 +80,21 @@ export default function EventsCalendar({ events, month, onMonthChange }: EventsC
         <div className="flex items-center gap-2">
           <button
             onClick={goToToday}
-            className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline mr-2"
+            className="mr-1 rounded-lg px-3 py-2 text-sm font-medium text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-950"
           >
             Today
           </button>
           <button
             onClick={goToPrevMonth}
             aria-label="Previous month"
-            className="p-1.5 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="flex size-9 items-center justify-center rounded-lg border border-gray-200 text-lg text-gray-700 hover:bg-gray-100 dark:border-gray-500 dark:text-gray-200 dark:hover:bg-gray-700"
           >
             ‹
           </button>
           <button
             onClick={goToNextMonth}
             aria-label="Next month"
-            className="p-1.5 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="flex size-9 items-center justify-center rounded-lg border border-gray-200 text-lg text-gray-700 hover:bg-gray-100 dark:border-gray-500 dark:text-gray-200 dark:hover:bg-gray-700"
           >
             ›
           </button>
@@ -105,7 +105,7 @@ export default function EventsCalendar({ events, month, onMonthChange }: EventsC
         {WEEKDAY_LABELS.map((label) => (
           <div
             key={label}
-            className="bg-gray-50 dark:bg-gray-800 text-center text-xs font-medium text-gray-500 dark:text-gray-400 py-2"
+            className="bg-gray-50 dark:bg-gray-800 text-center text-xs font-medium text-gray-600 dark:text-gray-300 py-2"
           >
             {label}
           </div>
@@ -119,15 +119,15 @@ export default function EventsCalendar({ events, month, onMonthChange }: EventsC
           return (
             <div
               key={day.toISOString()}
-              className={`bg-white dark:bg-gray-800 min-h-[90px] p-1.5 ${
+              className={`bg-white dark:bg-gray-800 min-h-[90px] p-1.5 lg:min-h-[120px] lg:p-2 ${
                 isCurrentMonth ? "" : "opacity-40"
               }`}
             >
               <span
                 className={`text-xs inline-flex items-center justify-center w-5 h-5 rounded-full ${
                   isToday
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-gray-500 dark:text-gray-400"
+                    ? "bg-brand-600 text-white font-semibold"
+                    : "text-gray-600 dark:text-gray-300"
                 }`}
               >
                 {day.getDate()}
@@ -138,14 +138,14 @@ export default function EventsCalendar({ events, month, onMonthChange }: EventsC
                   <Link
                     key={event.id}
                     to={`/events/${event.id}`}
-                    className="block text-xs bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded px-1 py-0.5 truncate hover:bg-indigo-100 dark:hover:bg-indigo-900"
+                    className="block text-xs bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 rounded px-1 py-0.5 truncate hover:bg-brand-100 dark:hover:bg-brand-900"
                     title={event.name}
                   >
                     {event.name}
                   </Link>
                 ))}
                 {dayEvents.length > 2 && (
-                  <p className="text-xs text-gray-400 dark:text-gray-500 px-1">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 px-1">
                     +{dayEvents.length - 2} more
                   </p>
                 )}

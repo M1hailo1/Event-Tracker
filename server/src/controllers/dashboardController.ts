@@ -38,26 +38,29 @@ export async function getMyDashboard(req: Request, res: Response) {
     where: { ...eligibleWhere, id: { notIn: recommendedEvents.map(event => event.id) }, categoryId: { notIn: [...preferences.keys()] }, categories: { none: { id: { in: [...preferences.keys()] } } } },
     include: eventInclude, orderBy: [{ date: "asc" }, { id: "asc" }], take: DISCOVERY_LIMIT,
   });
+  const savedWhere = { AND: [savedEventsWhere(userId, now), activeEventsWhere(now)] };
   const savedUpcomingEvents = await prisma.event.findMany({
-    where: { AND: [savedEventsWhere(userId, now), activeEventsWhere(now)] },
+    where: savedWhere,
     include: eventInclude,
     orderBy: [{ date: "asc" }, { id: "asc" }],
     take: UPCOMING_LIMIT + 1,
   });
 
+  const myWhere = { createdByUserId: userId, AND: [activeEventsWhere(now)] };
   const myUpcomingEvents = await prisma.event.findMany({
-    where: { createdByUserId: userId, AND: [activeEventsWhere(now)] },
+    where: myWhere,
     include: eventInclude,
     orderBy: { date: "asc" },
     take: UPCOMING_LIMIT + 1,
   });
 
+  const registeredWhere = {
+    AND: [activeEventsWhere(now)],
+    createdByUserId: { not: userId },
+    registrations: { some: { userId, status: "CONFIRMED" as const } },
+  };
   const registeredUpcomingEvents = await prisma.event.findMany({
-    where: {
-      AND: [activeEventsWhere(now)],
-      createdByUserId: { not: userId },
-      registrations: { some: { userId, status: "CONFIRMED" } },
-    },
+    where: registeredWhere,
     include: eventInclude,
     orderBy: { date: "asc" },
     take: UPCOMING_LIMIT + 1,
@@ -69,27 +72,35 @@ export async function getMyDashboard(req: Request, res: Response) {
   });
   const followingIds = following.map((f) => f.followingId);
 
+  const followingWhere = {
+    createdByUserId: { in: followingIds },
+    AND: [activeEventsWhere(now)],
+    registrations: { none: { userId } },
+    OR: [
+      { visibility: "PUBLIC" as const },
+      { visibility: "FOLLOWERS_ONLY" as const },
+      { visibility: "INVITE_ONLY" as const, invites: { some: { invitedUserId: userId } } },
+    ],
+  };
   const followingUpcomingEvents =
     followingIds.length === 0
       ? []
       : await prisma.event.findMany({
-          where: {
-            createdByUserId: { in: followingIds },
-            AND: [activeEventsWhere(now)],
-            registrations: { none: { userId } },
-            OR: [
-              { visibility: "PUBLIC" },
-              { visibility: "FOLLOWERS_ONLY" },
-              {
-                visibility: "INVITE_ONLY",
-                invites: { some: { invitedUserId: userId } },
-              },
-            ],
-          },
+          where: followingWhere,
           include: eventInclude,
           orderBy: { date: "asc" },
           take: UPCOMING_LIMIT + 1,
         });
+
+  const weekAhead = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const [attending, saved, savedThisWeek, organized, peopleGoing, followingEvents] = await Promise.all([
+    prisma.event.count({ where: registeredWhere }),
+    prisma.event.count({ where: savedWhere }),
+    prisma.event.count({ where: { AND: [savedWhere, { date: { lte: weekAhead } }] } }),
+    prisma.event.count({ where: myWhere }),
+    prisma.registration.count({ where: { status: "CONFIRMED", userId: { not: userId }, event: myWhere } }),
+    followingIds.length === 0 ? 0 : prisma.event.count({ where: followingWhere }),
+  ]);
 
   const ratedEvents = await withEventRatings([
     ...myUpcomingEvents, ...registeredUpcomingEvents, ...followingUpcomingEvents, ...savedUpcomingEvents,
@@ -99,6 +110,16 @@ export async function getMyDashboard(req: Request, res: Response) {
   res.status(200).json({
     recommendedEvents: recommendedEvents.map(event => ({ ...byId.get(event.id), recommendationReason: event.recommendationReason })),
     exploreEvents: exploreEvents.map(event => byId.get(event.id)),
+    stats: {
+      attending,
+      nextAttendingDate: registeredUpcomingEvents[0]?.date ?? null,
+      saved,
+      savedThisWeek,
+      organized,
+      peopleGoing,
+      following: followingIds.length,
+      followingEvents,
+    },
     hasMore: {
       savedUpcomingEvents: savedUpcomingEvents.length > UPCOMING_LIMIT,
       myUpcomingEvents: myUpcomingEvents.length > UPCOMING_LIMIT,
@@ -110,4 +131,22 @@ export async function getMyDashboard(req: Request, res: Response) {
     registeredUpcomingEvents: registeredUpcomingEvents.slice(0, UPCOMING_LIMIT).map(event => byId.get(event.id)),
     followingUpcomingEvents: followingUpcomingEvents.slice(0, UPCOMING_LIMIT).map(event => byId.get(event.id)),
   });
+}
+
+export async function getMyLanding(req: Request, res: Response) {
+  const userId = req.userId!;
+  const now = new Date();
+  res.setHeader("Cache-Control", "private, no-store");
+  const activity = await prisma.event.findFirst({
+    where: {
+      AND: [activeEventsWhere(now)],
+      OR: [
+        { createdByUserId: userId },
+        { registrations: { some: { userId, status: "CONFIRMED" } } },
+        savedEventsWhere(userId, now),
+      ],
+    },
+    select: { id: true },
+  });
+  res.status(200).json({ landing: activity ? "dashboard" : "events" });
 }
